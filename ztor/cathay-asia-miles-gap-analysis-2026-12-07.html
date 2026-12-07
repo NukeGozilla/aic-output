@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cathay &amp; Asia Miles × Ztor: gap analysis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* lens colors */
+    --what-500:#7c3aed; --what-600:#6d28d9; --what-tint:#f5f3ff; --what-line:#ddd6fe;   /* Feature Board / domain */
+    --when-500:#2563eb; --when-600:#1d4ed8; --when-tint:#eff6ff; --when-line:#bfdbfe;   /* Roadmap / release */
+    --where-500:#d97706; --where-600:#b45309; --where-tint:#fffbeb; --where-line:#fde68a;/* Stage / process */
+    --how-500:#059669; --how-600:#047857; --how-tint:#ecfdf5; --how-line:#a7f3d0;       /* Dev board / execution */
+    --ink:#0a0e1a; --ink-1:#1e2330; --ink-2:#4b5563; --ink-3:#6b7280; --ink-4:#9ca3af; --ink-5:#d1d5db;
+    --surface:#fff; --surface-2:#fafbfc; --surface-3:#f4f6f8; --line:#e6e8ec; --line-soft:#eef0f3;
+    --font-sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+    --font-mono:'JetBrains Mono','SF Mono',Consolas,monospace;
+    --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:20px;--s-6:24px;--s-8:32px;--s-10:40px;--s-12:48px;--s-16:64px;
+    --r-sm:6px;--r-md:10px;--r-lg:14px;--r-xl:20px;
+    --shadow-sm:0 1px 2px rgba(10,14,26,.05),0 1px 3px rgba(10,14,26,.06);
+    --shadow-md:0 4px 12px rgba(10,14,26,.05),0 2px 4px rgba(10,14,26,.04);
+    --shadow-lg:0 12px 32px rgba(10,14,26,.07),0 4px 8px rgba(10,14,26,.04);
+  }
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+  html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;scroll-behavior:smooth;}
+  body{
+    font-family:var(--font-sans);color:var(--ink-1);line-height:1.55;min-height:100vh;
+    background:
+      radial-gradient(1200px 600px at 100% -200px,rgba(124,58,237,.06),transparent 60%),
+      radial-gradient(900px 500px at -200px 100px,rgba(37,99,235,.05),transparent 60%),
+      linear-gradient(180deg,#fafbfc 0%,#f4f6f8 100%);
+  }
+  .topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);
+    padding:var(--s-3) var(--s-6);background:rgba(255,255,255,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);flex-wrap:wrap;}
+  .tb-brand{font-family:var(--font-mono);font-size:12.5px;font-weight:600;color:var(--ink-2);letter-spacing:.02em;}
+  .tb-brand b{color:var(--what-600);}
+  .tb-date{font-family:var(--font-mono);font-size:11.5px;color:var(--ink-4);}
+  .wrap{max-width:1120px;margin:0 auto;padding:var(--s-12) var(--s-5) var(--s-16);}
+  .eyebrow{font-family:var(--font-mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--what-600);margin-bottom:var(--s-3);}
+  h1{font-size:36px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.12;margin-bottom:var(--s-3);}
+  .sub{font-size:17px;color:var(--ink-2);max-width:760px;}
+  h2{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin:var(--s-16) 0 var(--s-5);display:flex;align-items:center;gap:var(--s-3);}
+  h2::after{content:"";flex:1;height:1px;background:var(--line);}
+  h2 .n{font-family:var(--font-mono);color:var(--ink-4);}
+  .lead{font-size:15px;color:var(--ink-2);max-width:820px;margin-bottom:var(--s-6);}
+  .lead b{color:var(--ink-1);font-weight:600;}
+  .chip{font-family:var(--font-mono);font-size:10.5px;font-weight:600;padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--ink-2);background:var(--surface-3);}
+  .tbl{width:100%;border-collapse:separate;border-spacing:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-sm);font-size:12.5px;}
+  .tbl th{text-align:left;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);background:var(--surface-3);padding:10px 14px;border-bottom:1px solid var(--line);}
+  .tbl td{padding:11px 14px;border-bottom:1px solid var(--line-soft);color:var(--ink-2);vertical-align:top;}
+  .tbl tr:last-child td{border-bottom:none;}
+  .tbl td b{color:var(--ink-1);font-weight:600;}
+  .pill{display:inline-block;font-family:var(--font-mono);font-size:10px;font-weight:600;padding:2px 7px;border-radius:999px;white-space:nowrap;}
+  .pill.what{background:var(--what-tint);color:var(--what-600);} .pill.when{background:var(--when-tint);color:var(--when-600);}
+  .pill.where{background:var(--where-tint);color:var(--where-600);} .pill.how{background:var(--how-tint);color:var(--how-600);}
+  .pill.off{background:var(--surface-3);color:var(--ink-4);}
+  .auth{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s-3);}
+  .acard{border-radius:var(--r-lg);padding:var(--s-4);border:1px solid;box-shadow:var(--shadow-sm);}
+  .acard .ax{font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;}
+  .acard .own{font-size:14px;font-weight:800;color:var(--ink);margin:4px 0 4px;}
+  .acard .dd{font-size:12px;color:var(--ink-2);}
+  .acard.what{border-color:var(--what-line);background:var(--what-tint);} .acard.what .ax{color:var(--what-600);}
+  .acard.when{border-color:var(--when-line);background:var(--when-tint);} .acard.when .ax{color:var(--when-600);}
+  .acard.where{border-color:var(--where-line);background:var(--where-tint);} .acard.where .ax{color:var(--where-600);}
+  .acard.how{border-color:var(--how-line);background:var(--how-tint);} .acard.how .ax{color:var(--how-600);}
+  .note{margin-top:var(--s-5);font-size:12.5px;color:var(--ink-3);border-left:3px solid var(--where-line);background:var(--where-tint);padding:12px 16px;border-radius:0 var(--r-md) var(--r-md) 0;}
+  .note b{color:var(--where-600);}
+  .foot{margin-top:var(--s-16);padding-top:var(--s-6);border-top:1px solid var(--line);font-size:12px;color:var(--ink-4);font-family:var(--font-mono);}
+
+  /* page-specific */
+  .stats{margin-top:var(--s-8);}
+  .acard .own.big{font-size:28px;line-height:1.1;}
+  .flow{display:grid;gap:var(--s-3);}
+  .band{border:1px solid;border-radius:var(--r-lg);padding:var(--s-4) var(--s-5);box-shadow:var(--shadow-sm);background:var(--surface);}
+  .band-h{font-family:var(--font-mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:var(--s-2);}
+  .band.where{border-color:var(--where-line);background:linear-gradient(180deg,var(--where-tint),#fff 80%);} .band.where .band-h{color:var(--where-600);}
+  .band.when{border-color:var(--when-line);background:linear-gradient(180deg,var(--when-tint),#fff 80%);} .band.when .band-h{color:var(--when-600);}
+  .band.what{border-color:var(--what-line);background:linear-gradient(180deg,var(--what-tint),#fff 80%);} .band.what .band-h{color:var(--what-600);}
+  .band.how{border-color:var(--how-line);background:linear-gradient(180deg,var(--how-tint),#fff 80%);} .band.how .band-h{color:var(--how-600);}
+  .step{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:var(--s-3);padding:7px 0;border-top:1px dashed var(--line);}
+  .band-h + .step{border-top:none;}
+  .band-h{display:flex;align-items:center;justify-content:space-between;gap:var(--s-3);}
+  .chip.tag{text-transform:none;letter-spacing:0;}
+  .sn{font-family:var(--font-mono);font-size:11px;font-weight:700;color:#fff;background:var(--ink-1);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;}
+  .st{font-size:13.5px;font-weight:600;color:var(--ink-1);}
+  .sf{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;}
+  a.chip{text-decoration:none;}
+  .chip.f-c{color:var(--when-600);background:var(--when-tint);border-color:var(--when-line);}
+  .chip.f-z{color:var(--what-600);background:var(--what-tint);border-color:var(--what-line);}
+  a.chip:hover{filter:brightness(.95);}
+  h3{font-size:16px;font-weight:800;color:var(--ink);margin:var(--s-8) 0 var(--s-2);}
+  .tbl.feat td.uc{background:var(--surface-2);border-right:1px solid var(--line-soft);width:180px;}
+  .tbl.feat td.num{font-family:var(--font-mono);font-weight:600;color:var(--ink-3);white-space:nowrap;}
+  .tbl.feat tr:target td{background:#fffbeb;}
+  .pg{font-family:var(--font-mono);font-size:10.5px;color:var(--ink-4);}
+  .pill.how{background:var(--how-tint);color:var(--how-600);} .pill.when{background:var(--when-tint);color:var(--when-600);}
+  .pill.eff{white-space:normal;}
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-3);}
+  .acard.pillar .dd{font-size:13px;line-height:1.5;}
+  .covers{margin-top:var(--s-3);padding-top:var(--s-2);border-top:1px dashed var(--line);font-family:var(--font-mono);font-size:10.5px;font-weight:600;color:var(--ink-3);}
+  .decisions{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-3);}
+  .dcard{border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s-4);background:var(--surface);box-shadow:var(--shadow-sm);}
+  .dcard .own{font-size:14px;font-weight:800;color:var(--ink);margin-bottom:4px;}
+  .dcard .dd{font-size:12.5px;color:var(--ink-2);}
+  .qs{list-style:none;display:grid;gap:var(--s-2);}
+  .qs li{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 16px;font-size:13.5px;color:var(--ink-2);box-shadow:var(--shadow-sm);}
+  .qk{display:inline-block;font-family:var(--font-mono);font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--when-600);background:var(--when-tint);border-radius:999px;padding:2px 8px;margin-right:var(--s-3);}
+  @media(max-width:880px){
+    .auth,.decisions{grid-template-columns:repeat(2,1fr);} .pillars{grid-template-columns:1fr;}
+    .step{grid-template-columns:28px 1fr;} .sf{grid-column:2;justify-content:flex-start;}
+    .tbl.feat{display:block;overflow-x:auto;}
+  }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="tb-brand"><b>Ztor</b> · Cathay Pacific &amp; Asia Miles</div>
+    <div class="tb-date">updated 2026-12-07</div>
+  </div>
+  <div class="wrap">
+    <div class="eyebrow">Partnership gap analysis</div>
+    <h1>Cathay &amp; Asia Miles × Ztor</h1>
+    <p class="sub">The "Fly High, Stream Home" pitch needs 27 features: 14 in Cathay's app and shop, 13 in the Ztor app and back office. Ztor already has 9; 18 are new. The biggest new pieces are DRM, the player inside Cathay's app and paying with Asia Miles.</p>
+
+    <div class="auth stats">
+      <div class="acard what"><div class="ax">Features</div><div class="own"><span class="own big">27</span></div><div class="dd">14 in Cathay's app and shop · 13 in Ztor</div></div>
+      <div class="acard how"><div class="ax">Have</div><div class="own"><span class="own big">9</span></div><div class="dd">already built in Ztor</div></div>
+      <div class="acard when"><div class="ax">New</div><div class="own"><span class="own big">18</span></div><div class="dd">to build</div></div>
+      <div class="acard where"><div class="ax">Biggest pieces</div><div class="own">DRM · player · miles</div><div class="dd">DRM, the player inside Cathay's app, paying with Asia Miles</div></div>
+    </div>
+
+    <h2><span class="n">01</span> What we need to build</h2>
+    <div class="pillars"><div class="acard pillar when"><div class="ax">Build 1</div><div class="own">Partner API</div><div class="dd">Serves Ztor content to an outside partner's app, and lets the partner's members redeem points through it if the partner can call our API.</div><div class="covers">Covers C1, C3 and C5–C7</div></div><div class="acard pillar where"><div class="ax">Build 2</div><div class="own">Creator API (already in build)</div><div class="dd">Cathay is set up as a partner channel. We don't run a points ledger or point rules for Cathay: Asia Miles is a payment option at checkout, and we call Asia Miles' API to check the member's balance and spend it. Members redeem the titles and merch assigned to the channel.</div><div class="covers">Covers C2, C4 and C8–C14</div></div><div class="acard pillar what"><div class="ax">Build 3</div><div class="own">Points in the Ztor app</div><div class="dd">Reuses the Asia Miles integration from build 2, so Cathay members can spend Asia Miles on Ztor and earn Asia Miles on Ztor purchases.</div><div class="covers">Covers Z1–Z7</div></div></div>
+
+    <h2><span class="n">02</span> User flow</h2>
+    <p class="lead">Each step lists the features it uses: <b>C</b> numbers are rows in the Cathay table, <b>Z</b> numbers rows in the Ztor table. Click a chip to jump to its row.</p>
+    <div class="flow"><div class="band where"><div class="band-h">Before launch · back office</div><div class="step"><span class="sn">1</span><span class="st">Agent signs inflight + Ztor rights</span><span class="sf"><a class="chip f-z" href="#z11">Z11</a><a class="chip f-z" href="#z12">Z12</a><a class="chip f-z" href="#z13">Z13</a></span></div><div class="step"><span class="sn">2</span><span class="st">Titles and miles rates set up</span><span class="sf"><a class="chip f-c" href="#c2">C2</a><a class="chip f-z" href="#z6">Z6</a></span></div></div><div class="band when"><div class="band-h">After the flight · in Cathay's app</div><div class="step"><span class="sn">3</span><span class="st">Film not finished on the plane</span><span class="sf"><span class="chip">Cathay inflight · powered by Partner API</span></span></div><div class="step"><span class="sn">4</span><span class="st">Opens Cathay's app and signs in</span><span class="sf"><a class="chip f-c" href="#c1">C1</a></span></div><div class="step"><span class="sn">5</span><span class="st">Sees the unfinished film waiting</span><span class="sf"><a class="chip f-c" href="#c3">C3</a></span></div><div class="step"><span class="sn">6</span><span class="st">Rents the film with Asia Miles</span><span class="sf"><a class="chip f-c" href="#c4">C4</a></span></div><div class="step"><span class="sn">7</span><span class="st">Finishes the film in Cathay's app</span><span class="sf"><a class="chip f-c" href="#c5">C5</a><a class="chip f-c" href="#c6">C6</a><a class="chip f-c" href="#c7">C7</a></span></div></div><div class="band when"><div class="band-h">Every day · in Cathay's shop<span class="chip tag">powered by Creator API</span></div><div class="step"><span class="sn">8</span><span class="st">Redeems miles for codes and merch</span><span class="sf"><a class="chip f-c" href="#c8">C8</a><a class="chip f-c" href="#c9">C9</a><a class="chip f-c" href="#c10">C10</a><a class="chip f-c" href="#c11">C11</a><a class="chip f-c" href="#c13">C13</a><a class="chip f-c" href="#c14">C14</a></span></div></div><div class="band what"><div class="band-h">Every day · in the Ztor app</div><div class="step"><span class="sn">9</span><span class="st">Links Asia Miles in the Ztor app</span><span class="sf"><a class="chip f-z" href="#z1">Z1</a></span></div><div class="step"><span class="sn">10</span><span class="st">Rents, tops up or shops on Ztor</span><span class="sf"><a class="chip f-z" href="#z2">Z2</a><a class="chip f-z" href="#z3">Z3</a></span></div><div class="step"><span class="sn">11</span><span class="st">Earns miles on every purchase</span><span class="sf"><a class="chip f-z" href="#z4">Z4</a><a class="chip f-z" href="#z5">Z5</a></span></div><div class="step"><span class="sn">12</span><span class="st">Joins members-only events</span><span class="sf"><a class="chip f-z" href="#z8">Z8</a><a class="chip f-z" href="#z9">Z9</a></span></div><div class="step"><span class="sn">13</span><span class="st">Reviews films, earns from rentals</span><span class="sf"><a class="chip f-z" href="#z10">Z10</a></span></div></div><div class="band how"><div class="band-h">Each month · back office</div><div class="step"><span class="sn">14</span><span class="st">Ztor and Cathay settle each month</span><span class="sf"><a class="chip f-z" href="#z7">Z7</a><a class="chip f-c" href="#c12">C12</a></span></div></div></div>
+
+    <h2><span class="n">03</span> Features: have vs. new</h2>
+    <p class="lead">Effort is a rough size, not an estimate: Small is days, Medium is one to three weeks, Large is a month or more or depends on Cathay. A dash means it already exists.</p>
+
+    <h3>In Cathay's app and shop</h3>
+    <p class="lead">These run on the Partner API (playback) and the Creator API (channel, catalogue and checkout). Cathay is one channel, so its shop and app list only the titles, Popcorn packs and merch assigned to it.</p>
+    <table class="tbl feat"><thead><tr><th>Use case</th><th>#</th><th>Feature</th><th>Status</th><th>Effort</th><th>What it does</th></tr></thead><tbody><tr id="c1"><td class="uc" rowspan="7"><b>Finish the film in Cathay's app after landing</b><br><span class="pg">deck p10</span></td><td class="num">C1</td><td><b>Cathay login, no Ztor account</b></td><td><span class="pill when">New</span></td><td><span class="pill off eff">Medium</span></td><td>Passengers sign in to Cathay only; rentals are held on their Cathay member ID and show in their Ztor library once they link</td></tr><tr id="c2"><td class="num">C2</td><td><b>Cathay channel on the Creator API</b></td><td><span class="pill when">New</span></td><td><span class="pill off eff">Medium</span></td><td>Cathay's shop and app list only the titles, Popcorn packs and merch assigned to its channel. Set up as a partner channel (no creator payout), and needs a rental product type: the catalogue has only merch and tickets today</td></tr><tr id="c3"><td class="num">C3</td><td><b>Continue Watching from the inflight system</b></td><td><span class="pill when">New</span></td><td><span class="pill off eff">Small</span></td><td>Maps the inflight title to the Ztor title and starts where the passenger stopped; resume inside Ztor already exists</td></tr><tr id="c4"><td class="num">C4</td><td><b>Pay with Asia Miles</b></td><td><span class="pill when">New</span></td><td><span class="pill where eff">Large</span></td><td>Asia Miles as a payment option at checkout (hold, capture, void), shared by Cathay's app, Cathay's shop and the Ztor app</td></tr><tr id="c5"><td class="num">C5</td><td><b>Partner playback API</b></td><td><span class="pill when">New</span></td><td><span class="pill off eff">Medium</span></td><td>Catalogue, entitlement check and short-lived playback token on top of our AWS streaming; the Creator API has no playback yet. Checks region locks at playback by the viewer's location</td></tr><tr id="c6"><td class="num">C6</td><td><b>Embeddable player with Cathay branding</b></td><td><span class="pill when">New</span></td><td><span class="pill off eff">Medium (Large if native SDK)</span></td><td>Web player or SDK inside Cathay's app</td></tr><tr id="c7"><td class="num">C7</td><td><b>DRM</b></td><td><span class="pill when">New</span></td><td><span class="pill where eff">Large</span></td><td>Widevine, FairPlay and PlayReady; cost decision pending. Also promised to licensors (deck p14), so not only for Cathay</td></tr><tr id="c8"><td class="uc" rowspan="5"><b>Redeem Asia Miles for Ztor codes</b><br><span class="pg">deck p11</span></td><td class="num">C8</td><td><b>Single-title redemption codes</b></td><td><span class="pill how">Have</span></td><td><span class="pill off">—</span></td><td>One code unlocks one film</td></tr><tr id="c9"><td class="num">C9</td><td><b>Popcorn redeem codes</b></td><td><span class="pill how">Have</span></td><td><span class="pill off">—</span></td><td>Redeem centre and promo codes</td></tr><tr id="c10"><td class="num">C10</td><td><b>Partner Popcorn bundles</b></td><td><span class="pill when">New</span></td><td><span class="pill off eff">Small</span></td><td>Fixed Popcorn amounts sold as codes; waits on legal review</td></tr><tr id="c11"><td class="num">C11</td><td><b>Partner batch issuance</b></td><td><span class="pill how">Have</span></td><td><span class="pill off eff">Small</span></td><td>Batch codes with expiry exist; only a partner tag on each batch is new</td></tr><tr id="c12"><td class="num">C12</td><td><b>Partner redemption report</b></td><td><span class="pill when">New</span></td><td><span class="pill off eff">Small</span></td><td>Codes issued, used and expired per partner, for monthly settlement</td></tr><tr id="c13"><td class="uc" rowspan="2"><b>Redeem Asia Miles for tickets and merch</b><br><span class="pg">deck p11</span></td><td class="num">C13</td><td><b>eShop</b></td><td><span class="pill how">Have</span></td><td><span class="pill off">—</span></td><td>Live; Bookyay events land in release 2.3 (Dec 9)</td></tr><tr id="c14"><td class="num">C14</td><td><b>eShop product vouchers</b></td><td><span class="pill when">New</span></td><td><span class="pill off eff">Small</span></td><td>Codes redeemable for merch or tickets</td></tr></tbody></table>
+
+    <h3>In the Ztor app and back office</h3>
+    <table class="tbl feat"><thead><tr><th>Use case</th><th>#</th><th>Feature</th><th>Status</th><th>Effort</th><th>What it does</th></tr></thead><tbody><tr id="z1"><td class="uc" rowspan="7"><b>Earn and spend Asia Miles on Ztor</b><br><span class="pg">deck p12–14</span></td><td class="num">Z1</td><td><b>Asia Miles account linking</b></td><td><span class="pill when">New</span></td><td><span class="pill off eff">Medium</span></td><td>Users link their Asia Miles account in their Ztor profile through Asia Miles' own sign-in, required before they can spend miles</td></tr><tr id="z2"><td class="num">Z2</td><td><b>Miles badge</b></td><td><span class="pill when">New</span></td><td><span class="pill off eff">Small</span></td><td>"Earn X miles" on title cards and at checkout</td></tr><tr id="z3"><td class="num">Z3</td><td><b>Rentals, Popcorn top-ups and eShop purchases</b></td><td><span class="pill how">Have</span></td><td><span class="pill off">—</span></td><td>The purchases that earn miles</td></tr><tr id="z4"><td class="num">Z4</td><td><b>Earn and spend miles on Ztor</b></td><td><span class="pill when">New</span></td><td><span class="pill off eff">Medium</span></td><td>Records miles on each rental, top-up and eShop purchase and sends them to Asia Miles. Members can also pay with miles (C4); orders paid in miles earn none</td></tr><tr id="z5"><td class="num">Z5</td><td><b>Reversals</b></td><td><span class="pill when">New</span></td><td><span class="pill off eff">Small</span></td><td>A voided order takes back the miles it earned or returns the miles it spent</td></tr><tr id="z6"><td class="num">Z6</td><td><b>Miles rates and prices</b></td><td><span class="pill when">New</span></td><td><span class="pill off eff">Small</span></td><td>Admin sets the earn rate and the price in miles per title, Popcorn pack and merch item</td></tr><tr id="z7"><td class="num">Z7</td><td><b>Monthly reconciliation and billing</b></td><td><span class="pill when">New</span></td><td><span class="pill off eff">Medium</span></td><td>Monthly statements both ways: miles earned (Ztor pays Asia Miles) and miles spent (Asia Miles pays Ztor)</td></tr><tr id="z8"><td class="uc" rowspan="2"><b>Members-only events</b><br><span class="pg">deck p11</span></td><td class="num">Z8</td><td><b>Watch Party</b></td><td><span class="pill how">Have</span></td><td><span class="pill off">—</span></td><td>Includes live streaming from a phone</td></tr><tr id="z9"><td class="num">Z9</td><td><b>Members-only Watch Party rooms</b></td><td><span class="pill when">New</span></td><td><span class="pill off eff">Medium</span></td><td>Entry by code or Asia Miles status, for fan meetings and private screenings; private rooms are in the BRD but not confirmed shipped</td></tr><tr id="z10"><td class="uc" rowspan="1"><b>Earn by reviewing films</b><br><span class="pg">deck p4</span></td><td class="num">Z10</td><td><b>Tastemaker revenue sharing</b></td><td><span class="pill how">Have</span></td><td><span class="pill off">—</span></td><td>Reviewers earn a share when a new user rents through their review link</td></tr><tr id="z11"><td class="uc" rowspan="3"><b>License titles through one agent</b><br><span class="pg">deck p8–9</span></td><td class="num">Z11</td><td><b>Agent on licensor contracts</b></td><td><span class="pill when">New</span></td><td><span class="pill off eff">Small</span></td><td>Agent field on each license and a commission report: base % of the OTT fee, plus a bonus % for an exclusive TVOD window; Finance can track it off-platform at first</td></tr><tr id="z12"><td class="num">Z12</td><td><b>Region locks per title</b></td><td><span class="pill how">Have</span></td><td><span class="pill off">—</span></td><td>Playback gate and region-lock badge</td></tr><tr id="z13"><td class="num">Z13</td><td><b>Rental windows per territory</b></td><td><span class="pill how">Have</span></td><td><span class="pill off">—</span></td><td>Start and end dates per region, for exclusive pay-per-view windows</td></tr></tbody></table>
+
+    <h2><span class="n">04</span> Business decisions the build depends on</h2>
+    <div class="decisions"><div class="dcard"><div class="own">Cost per mile</div><div class="dd">what Ztor pays per mile earned, and what Asia Miles pays per mile spent.</div></div><div class="dcard"><div class="own">Revenue split</div><div class="dd">rentals through Cathay.</div></div><div class="dcard"><div class="own">DRM budget</div><div class="dd">needed for Cathay's app.</div></div><div class="dcard"><div class="own">Popcorn for miles</div><div class="dd">legal review (stored value).</div></div><div class="dcard"><div class="own">Territories</div><div class="dd">which markets go first.</div></div><div class="dcard"><div class="own">Agent commission</div><div class="dd">base %, exclusive-window bonus %, paid on or off platform.</div></div></div>
+
+    <h2><span class="n">05</span> Questions for Cathay</h2>
+    <ul class="qs"><li><span class="qk">Asia Miles API</span>does Asia Miles offer a real-time API for balance, spending and earning, with member sign-in, or only batch files (the OpenRice model)?</li><li><span class="qk">Continue Watching (C3)</span>can the inflight system export the title and playback position, or only the title?</li><li><span class="qk">Player</span>does their app take an embedded web player, or only a native SDK?</li><li><span class="qk">DRM</span>what security requirements apply to content inside their app?</li></ul>
+
+    <div class="foot">Ztor × Cathay Pacific &amp; Asia Miles · gap analysis of the "Fly High, Stream Home" deck · updated 2026-12-07</div>
+  </div>
+</body>
+</html>
