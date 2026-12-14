@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>AI Bench clip picks</title>
+<meta name="claude:search" content="A visual review board of the day's candidate clips and reel ideas for an AI video account. Each card shows a thumbnail, where the pick came from, the creator, length, hook and a fit note, ranked best first, with poor fits set apart below; every pick links to its original clip or a demo. Looks like a dark contact sheet or a content calendar board.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#111827;--panel:#1f2937;--line:#374151;--ink:#f9fafb;--soft:#d1d5db;--dim:#9ca3af;--fit:#34d399;--part:#f59e0b;--muse:#60a5fa;--poor:#6b7280}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:.01em}
+h1{font-size:clamp(40px,6vw,52px)}
+h2{font-size:clamp(30px,4vw,40px)}
+p{margin:0}
+a{color:inherit}
+header .meta{color:var(--soft);margin-top:6px}
+.mix{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:18px 0 8px;max-width:520px}
+.mix span{display:block}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--soft);font-size:14px}
+.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.filters button{font:500 15px Poppins,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters button:focus-visible,.card a:focus-visible{outline:3px solid var(--muse);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px;margin-top:22px}
+.card{background:var(--panel);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
+.pic{position:relative;aspect-ratio:16/10;background:#0b0f17;display:grid;place-items:center;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:contain;display:block}
+.pic .bgimg{position:absolute;inset:0;object-fit:cover;filter:blur(18px) brightness(.45);transform:scale(1.2)}
+.pic .fg{position:relative}
+.rank{position:absolute;left:12px;top:10px;font:400 44px/1 "Bebas Neue",Impact,sans-serif;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.demo{position:absolute;right:10px;top:10px;background:var(--muse);color:#0b1b33;font-size:13px;font-weight:600;padding:2px 8px;border-radius:6px;z-index:1}
+.len{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.75);color:#fff;font-size:13px;padding:2px 8px;border-radius:6px}
+.idea{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;background:linear-gradient(160deg,#1e3a5f,#0f1b2d);text-align:center;padding:16px}
+.idea b{font:400 clamp(30px,5vw,40px)/1 "Bebas Neue",Impact,sans-serif;color:#fff}
+.idea small{color:var(--muse);font-size:13px}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;font-weight:500;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--soft)}
+.chip.muse{border-color:var(--muse);color:var(--muse)}
+.chip.pipe{border-color:var(--soft);color:var(--ink)}
+.chip.fit{background:var(--fit);border-color:var(--fit);color:#06281c}
+.chip.part{background:var(--part);border-color:var(--part);color:#2b1a00}
+.card h3{font-size:18px;font-weight:600;line-height:1.3;margin:2px 0 0}
+.orig{color:var(--dim);font-size:13px}
+.who{color:var(--soft);font-size:14px}
+.hook{font-size:15px;border-left:3px solid var(--muse);padding-left:10px;color:var(--ink)}
+.hook.none{border-color:var(--line);color:var(--dim)}
+.why{font-size:14px;color:var(--soft)}
+.why em{font-style:normal;color:var(--dim)}
+.note{font-size:14px;color:var(--ink)}
+.note b{font-weight:600}
+.open{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;background:#111827;border:1px solid var(--line);text-decoration:none;font-weight:500;font-size:15px}
+.open:hover{border-color:var(--soft)}
+.noclip{margin-top:auto;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:10px;border:1px dashed var(--line);color:var(--dim);font-size:14px}
+.poor{background:#0b0f17}
+.rows{display:grid;gap:10px;margin-top:18px}
+.row{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;color:var(--soft)}
+.row .t{aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:#0b0f17;display:grid;place-items:center}
+.row .t img{width:100%;height:100%;object-fit:cover;filter:grayscale(.6)}
+.row .t span{font:400 18px/1 "Bebas Neue",Impact,sans-serif;color:var(--muse);text-align:center;padding:6px}
+.row h4{margin:0;font-size:16px;font-weight:600;color:var(--ink)}
+.row p{font-size:14px}
+.row a{font-size:14px}
+footer{color:var(--dim);font-size:13px}
+footer p+p{margin-top:6px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>Today's clip picks</h1>
+  <p class="meta">10 to review, best first · Sunday Dec 13 · clips from the 9:00 AM build, ideas from Muse at 7:42 AM</p>
+  <div class="mix" aria-hidden="true"><span style="flex:6;background:var(--ink)"></span><span style="flex:4;background:var(--muse)"></span></div>
+  <div class="key">
+    <span><i style="background:var(--ink)"></i>6 clips from the pipeline's feeds</span>
+    <span><i style="background:var(--muse)"></i>4 ideas from Muse, each with a demo clip found online</span>
+    <span><i style="background:var(--fit)"></i>Fits AI Bench</span>
+    <span><i style="background:var(--part)"></i>Partly fits</span>
+  </div>
+  <div class="filters" role="group" aria-label="Show">
+    <button id="f-all" data-f="all" aria-pressed="true">All 10</button>
+    <button id="f-clip" data-f="clip" aria-pressed="false">Clips</button>
+    <button id="f-muse" data-f="muse" aria-pressed="false">Muse ideas</button>
+    <button id="f-fit" data-f="fit" aria-pressed="false">Fits only</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></header>
+
+<section class="band poor"><div class="wrap">
+  <h2>Set aside: poor fits</h2>
+  <p class="meta" style="color:var(--soft);margin-top:6px">Scored well or came from Muse, but don't suit an AI-tools account.</p>
+  <div class="rows" id="rows"></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <p>Sample review page built from the pipeline's picks file (9:00 AM build) and Muse's ideas file. Views and lengths read at 8:20 PM (Muse demo clips at 10:20 PM). Thumbnails link to the creators' original posts; no video is rehosted here. "Why it scored" is the scoring model's note; Muse's trend claims are its own and unchecked. Muse names no source clip, so each idea's demo link was found by search and checked to be a real video.</p>
+  <p>Nothing here approves, queues or renders a clip.</p>
+</div></footer>
+
+<script>
+{
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const picks = [
+ {r:1,kind:"muse",fit:"fit",tool:"HappyWan",title:"HappyWan's 45-second video challenge",hook:"One prompt. 45 seconds. Dialogue included.",why:"Alibaba's HappyWan arrived this week with clips up to 45 seconds, up to 70 reference inputs, dialogue, music, and on-screen text.",note:"A straight video-tool test, the account's core. Demo: one 45-second clip from one prompt (very few views so far).",url:"https://www.youtube.com/watch?v=bKn9KGo5GzU",demo:"YOUNGJOY on YouTube",img:"muse-happywan",who:"YOUNGJOY (@youngjoy486)",len:"0:45",views:"23",plat:"YouTube"},
+ {r:2,kind:"clip",fit:"fit",plat:"Bilibili",img:"bilibili-BV1RhC2zSE9T",title:"Open-source model remakes Pacific Rim: can it really fight?",orig:"【H3】开源模型复刻《环太平洋》，真能打吗？",who:"北川疯_BCFeng",len:"2:52",views:"3,455",score:"7.8",url:"https://www.bilibili.com/video/BV1RhC2zSE9T",why:"Open-source AI model recreating Pacific Rim; test-style payoff suits a Reel.",note:"A model test, with MiniMax H3 named on the cover."},
+ {r:3,kind:"muse",fit:"fit",tool:"Nano Banana 3",title:"Nano Banana 3 object-edit test",hook:"Tap one object. Change only that.",why:"Google launched Nano Banana 3 on December 8, with object-level editing, image layers, transparent backgrounds, and exact brand colours.",note:"An image-tool test; fits. Demo: an 11-second clip editing a phone mockup layer by layer (39k views).",url:"https://x.com/rahulbhadoriiya/status/2130613896532693250",demo:"@rahulbhadoriiya on X",img:"muse-nanobanana3",who:"@rahulbhadoriiya",len:"0:11",views:"39,397",plat:"X"},
+ {r:4,kind:"clip",fit:"fit",plat:"Bilibili",img:"bilibili-BV1KVC2zAENC",title:"GPT-6.3 Astra recreates the Evangelion Unit-01 launch in pure code",orig:"我们EVA也要瘫坐眩晕 gpt6.3astra 纯代码复刻初号机发进准备",who:"墨水无痕",len:"2:08",views:"2,616",score:"8.3",url:"https://www.bilibili.com/video/BV1KVC2zAENC",why:"AI recreation of Evangelion Unit-01 launch; iconic visual payoff.",note:"Top score. A model test; pairs with Muse's GPT-6.3 idea (rank 7)."},
+ {r:5,kind:"clip",fit:"part",plat:"X",img:"x-2131908139729436915",title:"A Vidu-made Harry Potter scene he planned for a month",who:"@schmede_AI",len:"1:40",views:"17,452",score:"8.1",url:"https://x.com/schmede_ai/status/2131908139729436915",why:"Vidu-generated Harry Potter scene with a built-up payoff; could work as a short clip.",note:"Vidu is named, but it's a showcase, not a test. The post holds two videos; this is the first."},
+ {r:6,kind:"muse",fit:"fit",tool:"ElevenLabs",title:"One take, 17,000 voices (Voice Changer v2)",hook:"I recorded once. Then changed voices 17,000 ways.",why:"ElevenLabs released Voice Changer v2 on December 10, letting users perform a line once and hear it in more than 17,000 spoken or sung voices.",note:"An audio-tool test; fits. The link is ElevenLabs' own launch video (740k views), not a creator's.",url:"https://x.com/ElevenCreative/status/2131041413341257863",demo:"@ElevenCreative on X (official)",img:"muse-elevenlabs",who:"@ElevenCreative (ElevenLabs)",len:"1:15",views:"739,876",plat:"X"},
+ {r:7,kind:"muse",fit:"part",tool:"GPT-6.3 Astra",title:"GPT-6.3 Astra builds it end to end",hook:"GPT-6.3 just built this from one prompt.",why:"OpenAI introduced GPT-6.3 Astra on December 11 for ChatGPT, Codex, and the API. Its launch post had already reached 17.91M views in launch tracking.",note:"A coding model, not a video tool. Demo: a 90-second film it drew entirely in code, with no video model. Strongest paired with the Evangelion clip (rank 4).",url:"https://x.com/imikerussell/status/2131510278424551483",demo:"@imikerussell on X",img:"muse-gpt63",who:"@imikerussell",len:"1:30",views:"710",plat:"X"},
+ {r:8,kind:"clip",fit:"part",plat:"Bilibili",img:"bilibili-BV1WjC2zcEip",title:"A GPT-made Avengers 5 trailer",orig:"gpt做的复仇者联盟5预告片",who:"什么昵称好呢啊065",len:"3:16",views:"1,252",score:"7.8",url:"https://www.bilibili.com/video/BV1WjC2zcEip",why:"AI-made Avengers trailer; fan-trailer hook works well in short form.",note:"GPT is named, but it's a fan trailer on Marvel's characters."},
+ {r:9,kind:"clip",fit:"part",plat:"Bilibili",img:"bilibili-BV1k7C2zbEeH",title:"AI recreates a school lab, with a surprising result",orig:"用AI复刻学校实验室！效果出乎意料",who:"HE物理课堂",len:"3:23",views:"3,988",score:"8.0",url:"https://www.bilibili.com/video/BV1k7C2zbEeH",why:"AI recreation of a school lab; surprising result could be a short reveal.",note:"ChatGPT's logo is on the cover, but the payoff is a lab scene, not a creative-tool test."},
+ {r:10,kind:"clip",fit:"part",plat:"TikTok",img:"tiktok-7718540009216707854",title:"THE PERFECT WIFE, episode 2, with the creator's AI process",who:"@aidsgns",len:"0:38",views:"15,800",score:"7.7",url:"https://www.tiktok.com/@aidsgns/video/7718540009216707854",why:"Creator shows AI video creation; episode hook and process reveal fit a Reel.",note:"An AI short drama with a process reveal; no tool is named."}
+];
+const poor = [
+ {img:"tiktok-7718781540221701409",title:"Her hair needs its own boarding pass",src:"Clip · TikTok · @valentinloiseau.ai · 0:10 · 89,100 views · score 8.3",url:"https://www.tiktok.com/@valentinloiseau.ai/video/7718781540221701409",why:"A visual gag; AI-made is only a guess and no tool is shown."},
+ {img:"tiktok-7718463304850754836",title:"EXACTLY THAT: New York, 1999",src:"Clip · TikTok · @helen.airt · 0:27 · 62,000 views · score 7.7",url:"https://www.tiktok.com/@helen.airt/video/7718463304850754836",why:"A narrative tease; no tool, AI origin uncertain."},
+ {img:"bilibili-BV1BsC2z9EmU",title:"Trapped Beast, episode 20 (《困兽之战》)",src:"Clip · Bilibili · 艺一111 · 6:48 · 9,296 views · score 7.8",url:"https://www.bilibili.com/video/BV1BsC2z9EmU",why:"Episode 20 of a series; it needs the earlier episodes."},
+ {img:"bilibili-BV1sXC2zvEsN",title:"Zenless Zone Zero, live-action short videos (【真人版】假如绝区零里也有短视频)",src:"Clip · Bilibili · 橙絮搅拌机 · 3:37 · 22,472 views · score 7.7",url:"https://www.bilibili.com/video/BV1sXC2zvEsN",why:"Cosplay on the cover; likely not AI at all."},
+ {tool:"Agents",title:"Dots vs. Gemini Minis vs. Claude Duet",src:"Idea · Muse",why:"AI agents, not video or creative tools."},
+ {tool:"Canva Cora",title:"Canva Cora builds a whole campaign",src:"Idea · Muse",why:"A design agent; off the video niche."},
+ {tool:"Transcribe",title:"Gemini Transcribe 1 vs. an 8-hour recording",src:"Idea · Muse",why:"Transcription, not a creative tool."}
+];
+const fitChip = f => f === "fit" ? '<span class="chip fit">Fits AI Bench</span>' : '<span class="chip part">Partly fits</span>';
+const card = p => {
+  const pic = !p.img
+    ? `<div class="idea"><b>${esc(p.tool)}</b><small>Idea from Muse · no clip yet</small></div>`
+    : `${p.kind === "muse" ? `<span class="demo">Demo clip for a Muse idea</span>` : ""}<img class="bgimg" src="thumbs/${esc(p.img)}.jpg" alt=""><img class="fg" src="thumbs/${esc(p.img)}.jpg" alt="Thumbnail: ${esc(p.title)}" loading="lazy"><span class="len">${esc(p.len)}</span>`;
+  const src = p.kind === "muse" ? '<span class="chip muse">Source: Muse</span>' : `<span class="chip pipe">Source: pipeline picks · ${esc(p.plat)}</span>`;
+  const who = p.kind === "muse" ? (p.who ? `<p class="who">Demo by ${esc(p.who)} · ${esc(p.len)} · ${esc(p.views)} views · no score (Muse idea)</p>` : "") : `<p class="who">${esc(p.who)} · ${esc(p.len)} · ${esc(p.views)} views · score ${esc(p.score)}</p>`;
+  const hook = p.hook ? `<p class="hook">“${esc(p.hook)}”</p>` : '<p class="hook none">Hook: written when you pick it</p>';
+  const why = p.kind === "muse" ? `<p class="why"><em>Muse says:</em> ${esc(p.why)}</p>` : `<p class="why"><em>Why it scored:</em> ${esc(p.why)}</p>`;
+  const act = !p.url ? '<div class="noclip">No source clip yet</div>' : p.kind === "muse" ? `<a class="open" href="${esc(p.url)}" target="_blank" rel="noopener">Watch a demo: ${esc(p.demo)}</a>` : `<a class="open" href="${esc(p.url)}" target="_blank" rel="noopener">Watch on ${esc(p.plat)}</a>`;
+  return `<article class="card" data-kind="${p.kind}" data-fit="${p.fit}">
+    <div class="pic">${pic}<span class="rank">${p.r}</span></div>
+    <div class="body"><div class="chips">${src}${fitChip(p.fit)}</div>
+    <h3>${esc(p.title)}</h3>${p.orig ? `<p class="orig">${esc(p.orig)}</p>` : ""}${who}${hook}${why}
+    <p class="note"><b>My note:</b> ${esc(p.note)}</p>${act}</div></article>`;
+};
+const row = p => `<div class="row"><div class="t">${p.img ? `<img src="thumbs/${esc(p.img)}.jpg" alt="" loading="lazy">` : `<span>${esc(p.tool)}</span>`}</div>
+  <div><h4>${esc(p.title)}</h4><p>${esc(p.src)}</p><p>${esc(p.why)}</p>${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">Open source</a>` : ""}</div></div>`;
+const grid = document.getElementById("grid");
+grid.innerHTML = picks.map(card).join("");
+document.getElementById("rows").innerHTML = poor.map(row).join("");
+const btns = [...document.querySelectorAll(".filters button")];
+const apply = f => {
+  btns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.f === f)));
+  grid.querySelectorAll(".card").forEach(c => {
+    c.hidden = !(f === "all" || (f === "fit" ? c.dataset.fit === "fit" : c.dataset.kind === f));
+  });
+  try { localStorage.setItem("picks-filter", f); } catch {}
+};
+btns.forEach(b => b.addEventListener("click", () => apply(b.dataset.f)));
+let saved = "all";
+try { saved = localStorage.getItem("picks-filter") || "all"; } catch {}
+apply(btns.some(b => b.dataset.f === saved) ? saved : "all");
+}
+</script>
+</body>
+</html>
