@@ -41,5 +41,8 @@
     { "source": "/wireframe-topic-source-management.html", "destination": "/ztor/wireframe-topic-source-management.html", "permanent": true },
     { "source": "/wireframe-ztor-bo-movie.html", "destination": "/ztor/wireframe-ztor-bo-movie.html", "permanent": true },
     { "source": "/open-loyalty-vendor-research-2026-09-15.html", "destination": "/ztor/open-loyalty-vendor-research-2026-09-15.html", "permanent": true }
+  ],
+  "headers": [
+    { "source": "/ai-bench/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }
   ]
 }
